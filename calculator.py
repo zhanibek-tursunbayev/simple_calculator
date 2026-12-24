@@ -16,19 +16,22 @@ print("----------")
 result = 0
 while True:
     operation = int(input("Pick an operation (from 1 to 4): "))
-    first_number = int(input("Enter your first number: "))
-    second_number = int(input("Enter your second number: "))
+    first_number = float(input("Enter your first number: "))
+    second_number = float(input("Enter your second number: "))
     if operation == 1:
         result = first_number + second_number
     elif operation == 2:
         result = first_number - second_number
     elif operation == 3:
+        if second_number == 0:
+            print("Division by zero is impossible.")
+            continue
         result = first_number / second_number
     elif operation == 4:
         result = first_number * second_number
     time_lines(0.5)
     print("---------")
-    print(f"Your result is {result}.")
+    print(f"Your result is {result:g}.")
     print("---------")
     exit = input("Would you like to exit? (yes or no) ").lower()
     if exit == "yes":
